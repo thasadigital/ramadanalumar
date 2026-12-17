@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Program Kerja & RAB Ramadan Masjid Al Umar</title>
+<meta name="claude:search" content="Webapp panitia Ramadan Masjid: program kerja, RAB yang bisa diubah, rekap, donasi, dan jadwal. Warna krem.">
+<style>
+:root{--bg:#f7efdc;--card:#fffaee;--tx:#3d2f1c;--mut:#7a6a50;--pri:#8a5a23;--pri2:#a87535;--gold:#9a6b0a;--line:#e6d7b5;--hero1:#6e4a22;--hero2:#a37a43;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55}
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;text-align:center;padding:48px 18px 64px}
+.hero h1{margin:8px 0;font-size:clamp(24px,6vw,40px)}
+.hero p{margin:4px 0;opacity:.9}
+.moon{width:84px;height:84px;margin:0 auto;border-radius:50%;background:#f6d77a;position:relative;box-shadow:0 0 40px #f6d77a88;animation:glow 3s ease-in-out infinite}
+.moon::after{content:"";position:absolute;width:70px;height:70px;border-radius:50%;background:var(--hero1);top:-6px;left:22px}
+@keyframes glow{50%{box-shadow:0 0 70px #f6d77acc;transform:translateY(-6px)}}
+.star{position:absolute;color:#f6d77a;animation:tw 2.5s infinite;font-size:18px}
+@keyframes tw{50%{opacity:.15;transform:scale(.6) rotate(45deg)}}
+.lant{position:absolute;top:0;width:26px;height:44px;background:linear-gradient(#f6d77a,#e29a1a);border-radius:6px 6px 14px 14px;transform-origin:top;animation:sw 3s ease-in-out infinite}
+.lant::before{content:"";position:absolute;left:12px;top:-30px;width:2px;height:30px;background:#f6d77a}
+@keyframes sw{50%{transform:rotate(9deg)}}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:6px;overflow-x:auto;padding:8px 12px;background:var(--card);border-bottom:1px solid var(--line)}
+nav a{white-space:nowrap;text-decoration:none;color:var(--pri);font-weight:600;font-size:14px;padding:6px 12px;border-radius:99px;background:var(--bg)}
+main{max-width:980px;margin:0 auto;padding:0 14px 60px}
+section{margin-top:34px}
+h2{font-size:24px;margin:0 0 4px;color:var(--pri)}
+.sub{color:var(--mut);margin:0 0 16px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 4px 14px #0001;opacity:0;transform:translateY(24px);transition:.6s}
+.card.in{opacity:1;transform:none}
+.org .card{text-align:center}
+.org .big{grid-column:1/-1}
+.prog{margin-bottom:18px;border-left:6px solid var(--pri2)}
+.prog h3{margin:0 0 8px;font-size:19px;display:flex;align-items:center}
+.num{display:inline-grid;place-items:center;flex:none;width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--pri),var(--gold));color:#fff;font-weight:800;margin-right:10px}
+.prog p{margin:6px 0;font-size:15px}
+.prog ul{margin:6px 0;padding-left:20px;font-size:14px}
+.pj{margin:10px 0;font-size:14px;background:var(--bg);border-radius:10px;padding:8px 12px}
+.pj b{color:var(--gold)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
+th{background:linear-gradient(90deg,var(--pri),var(--pri2));color:#fff;text-align:left;padding:8px 10px}
+td{padding:7px 10px;border-top:1px solid var(--line)}
+td input{width:92px;padding:5px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit}
+.r{text-align:right;font-variant-numeric:tabular-nums}
+tfoot td{font-weight:800;background:var(--bg)}
+.tag{font-size:11px;padding:2px 8px;border-radius:99px;margin-left:6px;white-space:nowrap}
+.k{background:#a8753522;color:var(--pri)}
+.e{background:#e8b73c33;color:var(--gold)}
+.mini{height:8px;border-radius:99px;background:var(--line);overflow:hidden;min-width:80px}
+.mini i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pri2),#e8b73c);transition:width 1s}
+.gt td{font-size:17px}
+.don{background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;border-radius:20px;padding:22px}
+.don h2{color:#f6d77a}
+.bar{height:22px;border-radius:99px;background:#ffffff33;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,#f6d77a,#f6d77a 12px,#e8b73c 12px,#e8b73c 24px);background-size:34px 34px;animation:mv 1s linear infinite;transition:width 1.2s}
+@keyframes mv{to{background-position:34px 0}}
+.pk{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin:14px 0}
+.pk div{background:#ffffff1f;border-radius:14px;padding:12px;font-size:14px}
+.pk b{display:block;font-size:18px;color:#f6d77a}
+.don input,.don textarea{width:100%;padding:8px;border-radius:10px;border:0;font:inherit;color:#3d2f1c}
+.don textarea{min-height:230px;margin-top:8px}
+button{cursor:pointer;border:0;border-radius:99px;padding:10px 18px;font-weight:700;background:#f6d77a;color:#3d2f1c;margin-top:8px}
+.sch td:first-child{font-weight:700;color:var(--pri)}
+.note{font-size:13px;color:var(--mut);margin-top:8px}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:20px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card{opacity:1;transform:none}}
+
+main section{display:none}main section.on{display:block}
+nav a.on{background:var(--pri);color:var(--bg)}
+td .nm{width:220px}td .del{margin:0 0 0 6px;padding:4px 9px;background:var(--line)}
+.add,#dl{background:var(--pri);color:#fffaee}#dl{display:block;margin:14px auto 0}
+</style>
+</head>
+<body>
+
+<header class="hero">
+<span class="lant" style="left:8%"></span><span class="lant" style="right:10%;animation-delay:-1.4s"></span>
+<span class="star" style="left:20%;top:30px">✦</span><span class="star" style="left:75%;top:60px;animation-delay:-1s">✦</span><span class="star" style="left:35%;top:150px;animation-delay:-2s">✦</span><span class="star" style="left:88%;top:140px">✦</span>
+<div class="moon"></div>
+<h1>Program Kerja & RAB Ramadan</h1>
+<p>Masjid Al Umar • Ramadan 1448 H</p>
+<p>Ketua Panitia: <b>Addien</b></p>
+</header>
+<nav><a href="#notulen">Notulen</a><a href="#struktur">Struktur</a><a href="#program">10 Program & RAB</a><a href="#rekap">Rekap RAB</a><a href="#donasi">Donasi</a><a href="#jadwal">Jadwal</a></nav>
+<button id="dl">⬇ Unduh Word (.docx)</button>
+<main>
+<section id="notulen"><h2>Notulen Rapat Persiapan Ramadan 1448 H</h2><p class="sub">Kamis, 17 Desember 2026 • 21.00 WIB • Masjid Al Umar</p><div class="grid"><div class="card"><b>Agenda</b><ul style="padding-left:20px;font-size:14px"><li>Pembukaan</li><li>Tausiyah</li><li>Pembahasan inti</li><li>Lain-lain</li><li>Penutup</li></ul></div><div class="card"><b>Tausiyah</b><ul style="padding-left:20px;font-size:14px"><li>Memanfaatkan waktu sebaik-baiknya</li><li>Memberikan yang terbaik</li><li>Menjaga keikhlasan</li><li>Ta’awun: saling membantu dan menguatkan</li><li>Menjaga transparansi dan akuntabilitas</li><li>Menjaga amanah dana kaum muslimin</li><li>Mengambil bagian dalam keuntungan akhirat (amal jariyah)</li><li>Menjaga niat baik agar tidak teralihkan</li><li>Kegiatan tidak mengganggu hak dan kewajiban lain</li></ul></div><div class="card"><b>Evaluasi dan Perbaikan</b><ul style="padding-left:20px;font-size:14px"><li>Pendataan lebih lengkap di semua bidang</li><li>Program dan kegiatan didokumentasikan tertulis</li><li>Tiap seksi menyusun perencanaan dan laporan terstruktur</li><li>Pengelolaan lebih tertata, terukur, terorganisasi</li><li>Koordinator seksi bertanggung jawab atas tugas dan pelaporan</li></ul></div></div></section>
+<section id="struktur"><h2>Struktur Kepanitiaan</h2><p class="sub">Semua anggota grup ikut berpartisipasi membantu.</p><div class="grid org" id="org"></div></section>
+<section id="program"><h2>10 Program Kerja, Penjelasan, dan RAB</h2><p class="sub">Tiap program punya penjelasan, penanggung jawab, dan RAB sendiri. Angka bisa diubah. Label <span class="tag k">dari Ketua</span> = angka dari Ustaz; <span class="tag e">estimasi</span> = perkiraan awal yang perlu disesuaikan.</p><div id="prog"></div></section>
+<section id="rekap"><h2>Rekap RAB Seluruh Program</h2><div class="tbl"><table><thead><tr><th>No</th><th>Program</th><th>Penanggung jawab</th><th class="r">Subtotal</th><th>Porsi</th></tr></thead><tbody id="rk"></tbody><tfoot><tr class="gt"><td colspan="3">TOTAL KEBUTUHAN DANA</td><td class="r" id="tot"></td><td></td></tr></tfoot></table></div></section>
+<section id="donasi"><div class="don"><h2>Open Donasi Kegiatan Ramadan</h2>
+<p>Mari ikut menghidupkan Ramadan di Masjid Al Umar. Donasi dikelola bendahara dan dilaporkan secara berkala.</p>
+<div class="pk" id="pk"></div>
+<label>Donasi terkumpul (Rp)<input id="got" type="number" value="0" min="0"></label>
+<div class="bar"><i id="fill"></i></div>
+<p id="pct"></p>
+<textarea id="msg" readonly></textarea><br><button id="cp">Salin pesan donasi</button> <span id="ok"></span>
+</div></section>
+<section id="jadwal"><h2>Jadwal Koordinasi</h2><div class="tbl"><table class="sch"><tbody>
+<tr><td>Sebelum Ramadan</td><td>Rapat besar dan pembagian tugas</td></tr>
+<tr><td>H-7 Ramadan</td><td>Pengecekan seluruh perlengkapan</td></tr>
+<tr><td>Pekan pertama</td><td>Evaluasi pelaksanaan awal</td></tr>
+<tr><td>Pekan kedua</td><td>Evaluasi dan perbaikan pelayanan</td></tr>
+<tr><td>Pekan ketiga</td><td>Persiapan iktikaf dan zakat</td></tr>
+<tr><td>Pekan keempat</td><td>Persiapan Idulfitri dan laporan</td></tr></tbody></table></div></section>
+</main>
+<footer>Semoga Allah memberi kemudahan, keikhlasan, dan keberkahan. ✦ Panitia Ramadan Masjid Al Umar</footer>
+<script>
+var org=[["Penanggung Jawab","Ustadz Naim",1],["Ketua","Addien"],["Sekretaris","Afif"],["Bendahara","Salim"],["Sie Konsumsi","Thalhah"],["Sie Humas","Muadz"],["Sie Transportasi","Muhammad, Ubed"],["Sie Keamanan","Ayub, Aziz"],["Koordinator Putri","Dini"],["Sie Sarana dan Prasarana","Hanif"],["Sie Sound System","Isa"],["Sie Flyer dan Publikasi","Afif, Hilmi"]];
+/* item: [nama, jumlah, harga, 1=dari Ketua] */
+var P=[
+{t:"Rapat Koordinasi dan Pemantapan Panitia",d:"Fondasi kerja panitia. Semua seksi memahami tugas, target, dan waktunya sehingga kegiatan Ramadan berjalan terarah dan tidak saling tumpang tindih. Evaluasi rutin menjaga kualitas pelayanan sepanjang bulan.",a:["Rapat perdana seluruh panitia","Penjelasan tugas dan tanggung jawab tiap seksi","Jadwal kegiatan dan target seksi","Evaluasi rutin selama Ramadan"],pj:"Addien (ketua), Afif (sekretaris)",i:[["Konsumsi rapat koordinasi dan evaluasi (4 kali)",4,150000],["ATK dan cetak jadwal kegiatan",1,150000]]},
+{t:"Optimalisasi Kegiatan Ibadah Ramadan",d:"Menghidupkan masjid dengan ibadah: imam salat lima waktu dan tarawih yang siap, qiyamul lail, iktikaf sepuluh hari terakhir, serta tilawah dan zikir. Honor imam menjadi bentuk penghargaan atas khidmatnya.",a:["Imam salat lima waktu dan tarawih","Qiyamul lail","Iktikaf sepuluh hari terakhir","Tilawah dan zikir"],pj:"Addien (ketua) bersama Ustadz Naim; Isa (sound system)",i:[["Imam masjid (30 hari)",30,10000,1],["Konsumsi sahur iktikaf (10 malam)",10,200000]]},
+{t:"Kajian dan Dakwah Ramadan",d:"Jamaah mendapat ilmu setiap hari melalui kajian menjelang berbuka atau setelah tarawih, dengan pemateri kompeten dan tema berkesinambungan. Kultum Ramadan melengkapi pembinaan harian.",a:["Jadwal kajian harian","Pemateri kompeten","Kultum Ramadan","Tema kajian terarah"],pj:"Addien (ketua), Ustadz Naim; Isa (sound system); Afif, Hilmi (flyer)",i:[["Kajian ustaz setiap hari (30 hari)",30,20000,1],["Poster dan spanduk jadwal kajian",1,300000]]},
+{t:"Program Buka Puasa Bersama",d:"Program utama pelayanan jamaah dan warga: buka puasa setiap hari dengan 450 porsi per hari. Dana berasal dari donasi, sehingga perlu jadwal petugas konsumsi dan pengelolaan yang tertib.",a:["Buka puasa setiap hari (450 porsi)","Jadwal petugas konsumsi","Kelola donasi makanan dan minuman","Pelayanan jamaah tertib"],pj:"Thalhah (konsumsi), Dini (koordinator putri)",i:[["Buka puasa warga (450 porsi × 30 hari)",13500,15000,1],["Makan dan minum petugas (16 orang × 30 hari)",480,5000,1],["Isah-isah dan penanggung jawab buka (2 orang)",1,1000000,1]]},
+{t:"Program Sosial dan Santunan Ramadan",d:"Kepedulian masjid kepada dhuafa dan jamaah yang membutuhkan: santunan, paket sembako, dan kunjungan jamaah sakit. Sedekah dan infak dikelola transparan.",a:["Santunan fakir miskin dan dhuafa","Paket sembako","Kunjungi jamaah sakit","Sedekah dan infak transparan"],pj:"Muadz (humas), Dini (koordinator putri)",i:[["Santunan fakir miskin dan dhuafa",20,150000],["Paket sembako",30,100000],["Bingkisan kunjungan jamaah sakit",1,300000]]},
+{t:"Program Pembinaan Anak dan Remaja",d:"Menanamkan kecintaan anak dan remaja pada masjid melalui pesantren Ramadan, lomba hafalan Al-Qur’an dan hadis, kajian khusus remaja, serta melibatkan pemuda sebagai petugas kegiatan.",a:["Pesantren Ramadan anak","Lomba hafalan Al-Qur’an dan hadis","Kajian khusus remaja","Pemuda sebagai petugas kegiatan"],pj:"Dini (koordinator putri), Muadz (humas)",i:[["Materi dan ATK pesantren Ramadan",1,750000],["Hadiah lomba hafalan",10,50000],["Snack peserta",1,500000]]},
+{t:"Peningkatan Kebersihan dan Kenyamanan Masjid",d:"Masjid bersih dan nyaman mendukung kekhusyukan jamaah, terlebih saat jamaah melonjak. Mencakup kerja bakti, kebersihan wudu dan toilet, pengecekan karpet, kipas, AC, pengeras suara, serta THR untuk marbot.",a:["Kerja bakti sebelum Ramadan","Kebersihan tempat wudu dan toilet","Cek karpet, kipas, AC, pengeras suara","Perlengkapan tambahan jamaah"],pj:"Hanif (sarana dan prasarana), Isa (sound system)",i:[["Kebersihan",1,1000000,1],["THR marbot",1,1000000,1],["Perawatan dan perlengkapan tambahan (sound, tikar, kipas)",1,750000]]},
+{t:"Pelayanan dan Penyambutan Jamaah",d:"Jamaah dan musafir merasa disambut dan aman: petugas penyambut, pengaturan parkir dan keamanan kendaraan, serta informasi kegiatan yang jelas.",a:["Petugas penyambut tamu","Parkir dan keamanan kendaraan","Informasi kegiatan Ramadan","Pelayanan ramah jamaah dan musafir"],pj:"Ayub, Aziz (keamanan); Muhammad, Ubed (transportasi)",i:[["Rompi dan atribut petugas",10,40000],["Banner informasi kegiatan dan penunjuk parkir",1,400000]]},
+{t:"Pengelolaan Dana dan Transparansi Keuangan",d:"Amanah donasi dijaga dengan perencanaan anggaran, pencatatan tertib pemasukan dan pengeluaran, serta laporan berkala kepada jamaah agar kepercayaan donatur terjaga.",a:["Rencana anggaran kegiatan","Donasi jamaah dan donatur","Pencatatan tertib","Laporan keuangan berkala"],pj:"Salim (bendahara); Afif, Hilmi (publikasi donasi)",i:[["ATK dan buku kas",1,100000],["Cetak banner laporan keuangan (per pekan)",4,75000]]},
+{t:"Penyelenggaraan Zakat, Idulfitri, dan Evaluasi Akhir",d:"Penutup Ramadan: koordinasi zakat fitrah dengan takmir, persiapan salat Idulfitri, laporan pertanggungjawaban, serta evaluasi dan apresiasi kepada seluruh panitia. Dokumentasi mengabadikan seluruh rangkaian kegiatan.",a:["Koordinasi zakat fitrah dengan takmir","Persiapan salat Idulfitri","Laporan pertanggungjawaban","Evaluasi dan apresiasi panitia"],pj:"Addien, Salim, Thalhah; dokumentasi: Afif, Hilmi",i:[["Perlengkapan zakat fitrah (kantong, ATK)",1,400000],["Persiapan salat Idulfitri",1,500000],["Dokumentasi kegiatan (cetak dan penyimpanan)",1,500000],["Evaluasi dan apresiasi panitia",1,1000000]]}];
+var f=function(n){return "Rp"+Math.round(n).toLocaleString("id-ID")};
+var $=function(x){return document.getElementById(x)};
+$("org").innerHTML=org.map(function(o){return '<div class="card'+(o[2]?' big':'')+'"><b>'+o[0]+'</b><div style="color:var(--mut);font-size:14px">'+o[1]+'</div></div>'}).join("");
+P[3].i[0][4]="bp";P[2].i[0][4]="kj";P[1].i[0][4]="im";P[6].i[1][4]="thr";
+try{var v=JSON.parse(localStorage.getItem("rab2"));if(v){v.p.forEach(function(x,a){P[a].i=x});$("got").value=v.g}}catch(e){}
+function esc(x){return String(x).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")}
+function save(){try{localStorage.setItem("rab2",JSON.stringify({g:$("got").value,p:P.map(function(p){return p.i})}))}catch(e){}}
+function cari(k){var r=[0,0,0];P.forEach(function(p){p.i.forEach(function(it){if(it[4]===k)r=it})});return r}
+function build(){$("prog").innerHTML=P.map(function(p,a){return '<div class="card prog in"><h3><span class="num">'+(a+1)+'</span>'+p.t+'</h3><p>'+p.d+'</p><ul>'+p.a.map(function(x){return '<li>'+x+'</li>'}).join("")+'</ul><div class="pj"><b>Penanggung jawab:</b> '+p.pj+'</div><div class="tbl"><table><thead><tr><th>Pos anggaran</th><th>Jumlah</th><th>Harga (Rp)</th><th class="r">Subtotal</th></tr></thead><tbody>'+p.i.map(function(it,b){return '<tr><td><input class="nm" data-a="'+a+'" data-b="'+b+'" data-k="0" value="'+esc(it[0])+'"><span class="tag '+(it[3]?'k">dari Ketua':'e">estimasi')+'</span><button class="del" data-del="'+a+'_'+b+'" aria-label="Hapus pos">✕</button></td><td><input type="number" min="0" data-a="'+a+'" data-b="'+b+'" data-k="1" value="'+it[1]+'"></td><td><input type="number" min="0" step="1000" data-a="'+a+'" data-b="'+b+'" data-k="2" value="'+it[2]+'"></td><td class="r" id="s'+a+'_'+b+'"></td></tr>'}).join("")+'</tbody><tfoot><tr><td colspan="3">Subtotal program '+(a+1)+'</td><td class="r" id="ps'+a+'"></td></tr></tfoot></table></div><button class="add" data-add="'+a+'">+ Tambah pos</button></div>'}).join("");}
+build();
+$("rk").innerHTML=P.map(function(p,a){return '<tr><td>'+(a+1)+'</td><td>'+p.t+'</td><td>'+p.pj+'</td><td class="r" id="rs'+a+'"></td><td><div class="mini"><i id="rb'+a+'"></i></div></td></tr>'}).join("");
+function sub(a){return P[a].i.reduce(function(s,it){return s+it[1]*it[2]},0)}
+function render(){var t=0;P.forEach(function(p,a){p.i.forEach(function(it,b){$("s"+a+"_"+b).textContent=f(it[1]*it[2])});t+=sub(a)});
+P.forEach(function(p,a){var s=sub(a);$("ps"+a).textContent=f(s);$("rs"+a).textContent=f(s);$("rb"+a).style.width=(t?s/t*100:0)+"%"});
+$("tot").textContent=f(t);
+var bp=cari("bp"),day=bp[1]*bp[2]/30,kj=cari("kj")[2],im=cari("im")[2],thr=cari("thr")[2];
+$("pk").innerHTML='<div>Target donasi<b>'+f(t)+'</b></div><div>1 porsi buka puasa<b>'+f(bp[2])+'</b></div><div>Buka puasa 1 hari (450 porsi)<b>'+f(day)+'</b></div><div>Kajian ustaz 1 hari<b>'+f(kj)+'</b></div><div>Imam 1 hari<b>'+f(im)+'</b></div><div>THR marbot<b>'+f(thr)+'</b></div>';
+var g=+$("got").value||0,pc=t?Math.min(100,g/t*100):0;
+$("fill").style.width=pc+"%";$("pct").textContent="Terkumpul "+f(g)+" dari "+f(t)+" ("+pc.toFixed(1)+"%)";
+$("msg").value="Assalamualaikum warahmatullahi wabarakatuh.\n\nPanitia Ramadan 1448 H Masjid Al Umar membuka donasi kegiatan Ramadan.\n\nTarget: "+f(t)+"\n• 1 porsi buka puasa: "+f(bp[2])+"\n• Buka puasa 1 hari (450 porsi): "+f(day)+"\n• Kajian ustaz 1 hari: "+f(kj)+"\n• Imam 1 hari: "+f(im)+"\n• THR marbot: "+f(thr)+"\n\nProgram: ibadah, kajian, buka puasa bersama, santunan dan sembako, pembinaan anak dan remaja, kebersihan masjid, pelayanan jamaah, zakat dan Idulfitri.\n\nSalurkan melalui bendahara: Salim\nRekening: [isi nomor rekening]\nKonfirmasi ke: [isi nomor WhatsApp]\n\nJazakumullah khairan. Laporan keuangan disampaikan berkala."}
+$("prog").addEventListener("input",function(e){var d=e.target.dataset;if(d.a!==undefined){P[d.a].i[d.b][d.k]=d.k==="0"?e.target.value:+e.target.value||0;render();save()}});
+$("got").addEventListener("input",function(){render();save()});
+$("prog").addEventListener("click",function(e){var d=e.target.dataset,a;
+if(d.add!==undefined){P[d.add].i.push(["Pos baru",1,0,0])}else if(d.del!==undefined){a=d.del.split("_");if(!confirm2(e.target))return;P[a[0]].i.splice(a[1],1)}else return;
+build();render();save()});
+function confirm2(t){if(t.textContent==="Hapus?")return true;t.textContent="Hapus?";setTimeout(function(){t.textContent="✕"},3000);return false}
+$("cp").onclick=function(){var m=$("msg");m.select();try{navigator.clipboard.writeText(m.value);$("ok").textContent="Tersalin"}catch(e){$("ok").textContent="Pesan terpilih, salin manual"}};
+render();
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.05});
+document.querySelectorAll(".card").forEach(function(c,i){c.style.transitionDelay=(i%4)*60+"ms";io.observe(c)});
+
+function show(){var id=location.hash.slice(1),el=$(id);if(!el||el.tagName!=="SECTION")id="notulen";
+document.querySelectorAll("main section").forEach(function(x){x.classList.toggle("on",x.id===id)});
+document.querySelectorAll("nav a").forEach(function(a){a.classList.toggle("on",a.hash==="#"+id)})}
+window.addEventListener("hashchange",function(){show();scrollTo(0,0)});show();
+$("dl").onclick=function(){var D=window.docx;if(!D){alert("Perlu internet untuk membuat file Word.");return}
+var W=["0F7A4D","1D6FA5","8E44AD","C0562B","B0305C","137C78","9A6B0A","3B55A5","2E7D32","A23B2A"];
+function fl(x){return{fill:x,type:"clear",color:"auto"}}
+function T(t,h,warna){var o={heading:h,spacing:{before:h?240:0,after:100},children:[new D.TextRun({text:String(t),color:warna,bold:!!h,size:h===D.HeadingLevel.HEADING_2?26:undefined})]};return new D.Paragraph(o)}
+function pita(t,bg,size,h){return new D.Paragraph({heading:h,alignment:"center",shading:fl(bg),spacing:{before:240,after:160},children:[new D.TextRun({text:t,bold:true,color:"FFFFFF",size:size})]})}
+function B(t){return new D.Paragraph({text:t,bullet:{level:0}})}
+function tb(rows,w,warna,total){warna=warna||"8A5A23";return new D.Table({columnWidths:w,rows:rows.map(function(r,i){var head=!i,tot=total&&i===rows.length-1;return new D.TableRow({tableHeader:head,children:r.map(function(c,j){return new D.TableCell({width:{size:w[j],type:"dxa"},margins:{top:60,bottom:60,left:100,right:100},shading:fl(head?warna:tot?"F6D77A":i%2?"FFF6E0":"EAF6EF"),children:[new D.Paragraph({children:[new D.TextRun({text:String(c),bold:head||tot,color:head?"FFFFFF":"2B2115"})]})]})})})})})}
+var H=D.HeadingLevel,c=[pita("🌙 Program Kerja & RAB Ramadan ✨","0F5D3B",44,H.TITLE),pita("Masjid Al Umar • Ramadan 1448 H • Ketua Panitia: Addien","B07D0C",24)];
+var n=0;function sec(id){c.push(pita($(id).querySelector("h2").textContent,W[n++],30,H.HEADING_1))}
+sec("notulen");c.push(T($("notulen").querySelector(".sub").textContent));
+$("notulen").querySelectorAll(".card").forEach(function(k){c.push(T(k.querySelector("b").textContent,H.HEADING_2,"1D6FA5"));k.querySelectorAll("li").forEach(function(l){c.push(B(l.textContent))})});
+sec("struktur");c.push(tb([["Jabatan","Nama"]].concat(org.map(function(o){return[o[0],o[1]]})),[4000,5000],"1D6FA5"));
+sec("program");P.forEach(function(p,a){c.push(T((a+1)+". "+p.t,H.HEADING_2,W[a%10]),T(p.d));p.a.forEach(function(x){c.push(B(x))});c.push(T("Penanggung jawab: "+p.pj),tb([["Pos anggaran","Jumlah","Harga","Subtotal"]].concat(p.i.map(function(i){return[i[0],i[1],f(i[2]),f(i[1]*i[2])]}),[["Subtotal","","",f(sub(a))]]),[4200,1100,1700,2000],W[a%10],true))});
+sec("rekap");c.push(tb([["Program","Subtotal"]].concat(P.map(function(p,a){return[p.t,f(sub(a))]}),[["TOTAL",$("tot").textContent]]),[6500,2500],"C0562B",true));
+sec("donasi");$("msg").value.split("\n").forEach(function(l){c.push(T(l))});
+sec("jadwal");c.push(tb([["Waktu","Kegiatan"]].concat([].map.call($("jadwal").querySelectorAll("tr"),function(r){return[r.cells[0].textContent,r.cells[1].textContent]})),[3000,6000],"137C78"));
+D.Packer.toBlob(new D.Document({styles:{default:{document:{run:{font:"Arial",size:22}}}},sections:[{properties:{page:{size:{width:11906,height:16838},margin:{top:1440,bottom:1440,left:1440,right:1440}}},children:c}]})).then(function(b){var l=document.createElement("a");l.href=URL.createObjectURL(b);l.download="RAB-Ramadan-Al-Umar.docx";document.body.appendChild(l);l.click();l.remove()})};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
+</body>
+</html>
